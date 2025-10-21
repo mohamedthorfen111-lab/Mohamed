@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFORTO WALPAPER - خلفيات أنمي</title>
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        /* الهيدر */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #bb86fc;
+        }
+        
+        /* زر المطور المخفي */
+        .secret-toggle {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0.1;
+            transition: opacity 0.3s;
+        }
+        
+        .secret-toggle:hover {
+            opacity: 0.3;
+        }
+        
+        .admin-toggle {
+            background-color: transparent;
+            color: #bb86fc;
+            border: 1px solid #bb86fc;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .admin-toggle:hover {
+            background-color: #bb86fc;
+            color: #121212;
+        }
+        
+        /* لوحة التحكم */
+        .admin-panel {
+            background-color: #1e1e1e;
+            padding: 1.5rem;
+            margin: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .admin-panel.show {
+            display: block;
+        }
+        
+        .admin-panel h2 {
+            color: #bb86fc;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .upload-form input, .upload-form button {
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: none;
+        }
+        
+        .upload-form input {
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            color: #f0f0f0;
+        }
+        
+        .upload-btn {
+            background-color: #03dac6;
+            color: #121212;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: #00c4b4;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-input-label {
+            display: block;
+            padding: 0.8rem;
+            background-color: #2d2d2d;
+            border: 1px dashed #444;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .file-input-label:hover {
+            background-color: #3d3d3d;
+        }
+        
+        /* زر التحديث */
+        .refresh-btn {
+            display: block;
+            margin: 1.5rem auto;
+            padding: 0.8rem 1.5rem;
+            background-color: #bb86fc;
+            color: #121212;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background-color: #9d67d4;
+        }
+        
+        /* شبكة الصور */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 0 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .image-card {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .image-actions {
+            padding: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .download-btn {
+            background-color: #03dac6;
+            color: #121212;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #00c4b4;
+        }
+        
+        .delete-btn {
+            background-color: #cf6679;
+            color: #121212;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background-color: #b45567;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: #1a1a1a;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                padding: 0 1rem 1rem;
+            }
+            
+            header, .admin-panel {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .secret-toggle {
+                top: 5px;
+                left: 5px;
+                width: 25px;
+                height: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* الإشعارات */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            background-color: #03dac6;
+            color: #121212;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        /* شاشة التحميل */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .loader.show {
+            display: flex;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #bb86fc;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر سري في الزاوية اليسرى العليا -->
+    <button class="secret-toggle" id="secretToggle" title="اضغط 5 مرات لتفعيل وضع المطور"></button>
+    
+    <header>
+        <div class="logo">AFORTO WALPAPER</div>
+        <button class="admin-toggle" id="adminToggle" style="display: none;">وضع المطور</button>
+    </header>
+    
+    <main>
+        <!-- لوحة التحكم للمطور - مخفية عن المستخدمين العاديين -->
+        <section class="admin-panel" id="adminPanel">
+            <h2>لوحة رفع الصور (للمطور فقط)</h2>
+            <form class="upload-form" id="uploadForm">
+                <div class="file-input-wrapper">
+                    <div class="file-input-label" id="fileInputLabel">اختر صورة للرفع</div>
+                    <input type="file" id="imageFile" accept="image/*" required>
+                </div>
+                <button type="submit" class="upload-btn">رفع الصورة</button>
+            </form>
+        </section>
+        
+        <button class="refresh-btn" id="refreshBtn">عرض صور جديدة</button>
+        
+        <div class="gallery" id="imageGallery">
+            <!-- سيتم إضافة الصور هنا ديناميكيًا -->
+        </div>
+    </main>
+    
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2023 AFORTO WALPAPER</p>
+    </footer>
+
+    <!-- إشعار التحميل -->
+    <div class="notification" id="notification"></div>
+    
+    <!-- شاشة التحميل -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const gallery = document.getElementById('imageGallery');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const notification = document.getElementById('notification');
+        const adminToggle = document.getElementById('adminToggle');
+        const adminPanel = document.getElementById('adminPanel');
+        const imageFile = document.getElementById('imageFile');
+        const fileInputLabel = document.getElementById('fileInputLabel');
+        const loader = document.getElementById('loader');
+        const secretToggle = document.getElementById('secretToggle');
+        
+        // قاعدة بيانات محلية للصور
+        let animeImages = [];
+        const DB_NAME = 'AnimeWallpapersDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'wallpapers';
+        
+        // فتح قاعدة البيانات
+        let db;
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        
+        request.onerror = function(event) {
+            console.error('فشل في فتح قاعدة البيانات:', event.target.error);
+            showNotification('حدث خطأ في قاعدة البيانات', 5000);
+            loadDefaultImages();
+        };
+        
+        request.onsuccess = function(event) {
+            db = event.target.result;
+            console.log('تم فتح قاعدة البيانات بنجاح');
+            loadImagesFromDB();
+        };
+        
+        request.onupgradeneeded = function(event) {
+            db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                const objectStore = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                objectStore.createIndex('image', 'image', { unique: false });
+            }
+        };
+        
+        // دالة لتحميل الصور من قاعدة البيانات
+        function loadImagesFromDB() {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.getAll();
+            
+            request.onsuccess = function(event) {
+                animeImages = event.target.result.map(item => item.image);
+                if (animeImages.length === 0) {
+                    loadDefaultImages();
+                } else {
+                    loadImages();
+                }
+            };
+            
+            request.onerror = function(event) {
+                console.error('فشل في تحميل الصور من قاعدة البيانات:', event.target.error);
+                loadDefaultImages();
+            };
+        }
+        
+        // دالة لإضافة صورة إلى قاعدة البيانات
+        function addImageToDB(imageData) {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.add({ image: imageData });
+            
+            request.onsuccess = function(event) {
+                console.log('تم إضافة الصورة إلى قاعدة البيانات');
+                animeImages.push(imageData);
+                loadImages();
+            };
+            
+            request.onerror = function(event) {
+                console.error('فشل في إضافة الصورة إلى قاعدة البيانات:', event.target.error);
+                showNotification('حدث خطأ في حفظ الصورة', 5000);
+            };
+        }
+        
+        // دالة لحذف صورة من قاعدة البيانات
+        function deleteImageFromDB(index) {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.openCursor();
+            
+            let currentIndex = 0;
+            request.onsuccess = function(event) {
+                const cursor = event.target.result;
+                if (cursor) {
+                    if (currentIndex === index) {
+                        cursor.delete();
+                        animeImages.splice(index, 1);
+                        loadImages();
+                        return;
+                    }
+                    currentIndex++;
+                    cursor.continue();
+                }
+            };
+            
+            request.onerror = function(event) {
+                console.error('فشل في حذف الصورة من قاعدة البيانات:', event.target.error);
+                showNotification('حدث خطأ في حذف الصورة', 5000);
+            };
+        }
+        
+        // دالة لتحميل الصور الافتراضية
+        function loadDefaultImages() {
+            animeImages = [
+                "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1543946207-39bd91e70ca7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1542736667-069246bdbc6d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1532798369041-b33eb576ef16?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                "https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            ];
+            loadImages();
+        }
+        
+        // دالة لإظهار الإشعارات
+        function showNotification(message, duration = 3000) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, duration);
+        }
+        
+        // دالة لتحويل الملف إلى Base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+        
+        // دالة لإنشاء بطاقة صورة
+        function createImageCard(imageUrl, index) {
+            const card = document.createElement('div');
+            card.className = 'image-card';
+            
+            const img = document.createElement('img');
+            img.src = imageUrl;
+            img.alt = `خلفية أنمي ${index + 1}`;
+            img.loading = 'lazy';
+            
+            const actions = document.createElement('div');
+            actions.className = 'image-actions';
+            
+            const downloadBtn = document.createElement('button');
+            downloadBtn.className = 'download-btn';
+            downloadBtn.textContent = 'تحميل';
+            downloadBtn.onclick = function() {
+                downloadImage(imageUrl, `anime-wallpaper-${index + 1}.jpg`);
+            };
+            
+            // زر الحذف يظهر فقط في وضع المطور
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.textContent = 'حذف';
+            deleteBtn.style.display = adminPanel.classList.contains('show') ? 'block' : 'none';
+            deleteBtn.onclick = function() {
+                deleteImage(index);
+            };
+            
+            actions.appendChild(downloadBtn);
+            if (adminPanel.classList.contains('show')) {
+                actions.appendChild(deleteBtn);
+            }
+            
+            card.appendChild(img);
+            card.appendChild(actions);
+            
+            return card;
+        }
+        
+        // دالة لتحميل الصورة (تحميل مباشر)
+        function downloadImage(url, filename) {
+            // إذا كانت الصورة من قاعدة البيانات (base64)
+            if (url.startsWith('data:image')) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showNotification('تم بدء تحميل الصورة');
+                return;
+            }
+            
+            // إذا كانت الصورة من رابط خارجي
+            fetch(url)
+                .then(response => response.blob())
+                .then(blob => {
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(blobUrl);
+                    showNotification('تم بدء تحميل الصورة');
+                })
+                .catch(error => {
+                    console.error('Error downloading image:', error);
+                    showNotification('حدث خطأ أثناء التحميل', 5000);
+                });
+        }
+        
+        // دالة لحذف صورة
+        function deleteImage(index) {
+            if (confirm('هل أنت متأكد من حذف هذه الصورة؟')) {
+                // إذا كانت الصورة من قاعدة البيانات
+                if (animeImages[index].startsWith('data:image')) {
+                    deleteImageFromDB(index);
+                } else {
+                    // إذا كانت الصورة افتراضية
+                    animeImages.splice(index, 1);
+                    loadImages();
+                }
+                showNotification('تم حذف الصورة');
+            }
+        }
+        
+        // دالة لتحميل الصور في المعرض
+        function loadImages() {
+            gallery.innerHTML = '';
+            
+            // اختيار 10 صور عشوائية من المصفوفة
+            const shuffled = [...animeImages].sort(() => 0.5 - Math.random());
+            const selectedImages = shuffled.slice(0, 10);
+            
+            selectedImages.forEach((imageUrl, index) => {
+                const card = createImageCard(imageUrl, index);
+                gallery.appendChild(card);
+            });
+        }
+        
+        // تحميل الصور عند النقر على الزر
+        refreshBtn.addEventListener('click', loadImages);
+        
+        // تحديث نص زر اختيار الملف
+        imageFile.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                fileInputLabel.textContent = this.files[0].name;
+            } else {
+                fileInputLabel.textContent = 'اختر صورة للرفع';
+            }
+        });
+        
+        // معالجة رفع الصور
+        uploadForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (imageFile.files.length === 0) {
+                showNotification('يرجى اختيار صورة للرفع', 5000);
+                return;
+            }
+            
+            const file = imageFile.files[0];
+            
+            // التحقق من أن الملف صورة
+            if (!file.type.startsWith('image/')) {
+                showNotification('يرجى اختيار ملف صورة صالح', 5000);
+                return;
+            }
+            
+            // التحقق من حجم الملف (5MB كحد أقصى)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('حجم الصورة يجب أن يكون أقل من 5MB', 5000);
+                return;
+            }
+            
+            loader.classList.add('show');
+            
+            try {
+                const base64Image = await fileToBase64(file);
+                addImageToDB(base64Image);
+                imageFile.value = '';
+                fileInputLabel.textContent = 'اختر صورة للرفع';
+                showNotification('تم رفع الصورة بنجاح');
+            } catch (error) {
+                console.error('Error converting file to base64:', error);
+                showNotification('حدث خطأ أثناء رفع الصورة', 5000);
+            } finally {
+                loader.classList.remove('show');
+            }
+        });
+        
+        // تفعيل وضع المطور على الموبايل (النقر 5 مرات على الزر السري)
+        let tapCount = 0;
+        let lastTap = 0;
+        
+        secretToggle.addEventListener('click', function() {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            
+            if (tapLength < 500 && tapLength > 0) {
+                tapCount++;
+            } else {
+                tapCount = 1;
+            }
+            
+            lastTap = currentTime;
+            
+            if (tapCount >= 5) {
+                adminToggle.style.display = 'block';
+                showNotification('تم تفعيل وضع المطور', 3000);
+                tapCount = 0;
+            }
+        });
+        
+        // تبديل وضع المطور
+        adminToggle.addEventListener('click', function() {
+            adminPanel.classList.toggle('show');
+            loadImages(); // إعادة تحميل الصور لإظهار/إخفاء أزرار الحذف
+            
+            // تغيير نص الزر حسب الحالة
+            if (adminPanel.classList.contains('show')) {
+                adminToggle.textContent = 'إخفاء وضع المطور';
+                adminToggle.style.backgroundColor = '#bb86fc';
+                adminToggle.style.color = '#121212';
+            } else {
+                adminToggle.textContent = 'وضع المطور';
+                adminToggle.style.backgroundColor = 'transparent';
+                adminToggle.style.color = '#bb86fc';
+            }
+        });
+        
+        // تحميل الصور عند فتح الصفحة
+        window.addEventListener('DOMContentLoaded', function() {
+            // لا نحتاج لتحميل الصور هنا لأنها تُحمّل تلقائيًا من قاعدة البيانات
+        });
+    </script>
+</body>
+</html>
